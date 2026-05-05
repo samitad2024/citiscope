@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Citiscope Monorepo
+
+A modern monorepo built with [Turbo](https://turbo.build) and [pnpm](https://pnpm.io).
+
+## Structure
+
+```
+apps/
+  ├── admin/    # Admin dashboard application
+  ├── client/   # Client application
+  └── editor/   # Editor application
+
+packages/
+  ├── api/               # API utilities
+  ├── db/                # Database utilities
+  ├── eslint-config/     # Shared ESLint configuration
+  ├── mock-backend/      # Mock backend server
+  ├── typescript-config/ # Shared TypeScript configuration
+  └── ui/                # Shared UI component library
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- pnpm 8.6.0+
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Start all applications in development mode:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm dev
+```
 
-## Learn More
+Build all applications:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run linting:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm lint
+```
 
-## Deploy on Vercel
+Format code:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+pnpm format
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Apps
+
+### Admin
+Admin dashboard application located at `apps/admin`.
+
+```bash
+cd apps/admin && pnpm dev
+```
+
+### Client
+Client application located at `apps/client`.
+
+```bash
+cd apps/client && pnpm dev
+```
+
+### Editor
+Editor application located at `apps/editor`.
+
+```bash
+cd apps/editor && pnpm dev
+```
+
+## Packages
+
+Shared packages used across the monorepo:
+
+- **@citiscope/ui** - Reusable UI components
+- **@citiscope/api** - API utilities
+- **@citiscope/db** - Database utilities
+- **eslint-config-custom** - Shared ESLint config
+- **typescript-config-custom** - Shared TypeScript config
+- **mock-backend** - Mock backend for development
+
+## License
+
+MIT
